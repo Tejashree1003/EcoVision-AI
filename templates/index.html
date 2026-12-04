@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064e3b">
+
+    <title>EcoVision AI | Smart Waste Identification</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="/" class="brand">
+                <span class="brand-icon">E</span>
+                <span>EcoVision<span class="brand-highlight"> AI</span></span>
+            </a>
+
+            <div class="nav-tag">
+                <span class="status-dot"></span>
+                AI-powered waste intelligence
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    SMARTER WASTE MANAGEMENT
+                </span>
+
+                <h1>See waste differently.<br>
+                    <span>Make a greener impact.</span>
+                </h1>
+
+                <p>
+                    Identify everyday waste using artificial intelligence.
+                    Discover its category, understand its impact, and learn
+                    how to dispose of it responsibly.
+                </p>
+
+                <div class="hero-points">
+                    <span><span class="check">✓</span> AI-powered identification</span>
+                    <span><span class="check">✓</span> Instant insights</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-circle circle-one"></div>
+                <div class="visual-circle circle-two"></div>
+
+                <div class="visual-card">
+                    <div class="visual-card-top">
+                        <span class="visual-label">ECO INTELLIGENCE</span>
+                        <span class="visual-live">● LIVE</span>
+                    </div>
+
+                    <div class="visual-symbol">♻</div>
+
+                    <div class="visual-card-bottom">
+                        <span>Small actions.</span>
+                        <strong>Lasting impact.</strong>
+                    </div>
+                </div>
+
+                <div class="floating-chip">
+                    <span class="chip-icon">✦</span>
+                    Intelligent analysis
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Workspace -->
+        <section class="workspace">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">YOUR AI WORKSPACE</span>
+                    <h2>Waste identification</h2>
+                    <p>Capture an item and let EcoVision AI do the analysis.</p>
+                </div>
+
+                <span class="step-label">01 / IDENTIFY</span>
+            </div>
+
+            <div class="workspace-grid">
+
+                <!-- Camera Panel -->
+                <section class="camera-section panel">
+
+                    <div class="panel-heading">
+                        <div class="heading-icon">◎</div>
+                        <div>
+                            <h3>Image capture</h3>
+                            <p>Use your camera to capture a waste item.</p>
+                        </div>
+                    </div>
+
+                    <div class="camera-frame">
+                        <video id="camera" autoplay playsinline></video>
+                        <canvas id="canvas" hidden></canvas>
+
+                        <div class="camera-overlay">
+                            <span class="camera-badge">
+                                <span class="status-dot"></span>
+                                CAMERA PREVIEW
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="camera-guidance">
+                        <span class="guidance-icon">ⓘ</span>
+                        Place one waste item clearly in front of the camera.
+                    </div>
+
+                    <div class="buttons">
+                        <button id="openCamera" class="btn btn-primary">
+                            <span>◉</span> Open camera
+                        </button>
+
+                        <button id="captureImage" class="btn btn-secondary" disabled>
+                            <span>▣</span> Capture image
+                        </button>
+                    </div>
+
+                    <div class="preview">
+                        <div class="preview-heading">
+                            <h4>Captured image</h4>
+                            <span class="preview-status">IMAGE PREVIEW</span>
+                        </div>
+
+                        <div class="preview-frame">
+                            <div class="preview-placeholder">
+                                <span>▧</span>
+                                <p>Your captured image will appear here</p>
+                            </div>
+
+                            <img id="previewImage" alt="Captured waste preview">
+                        </div>
+                    </div>
+
+                    <button id="analyzeImage" class="btn btn-analyze" disabled>
+                        Analyze waste <span>→</span>
+                    </button>
+
+                    <p class="secure-note">
+                        Your image is processed for AI-based waste identification.
+                    </p>
+                </section>
+
+                <!-- Results Panel -->
+                <section class="results panel">
+
+                    <div class="panel-heading">
+                        <div class="heading-icon result-icon">✧</div>
+                        <div>
+                            <h3>AI analysis</h3>
+                            <p>Insights generated from your captured image.</p>
+                        </div>
+                    </div>
+
+                    <div class="result-content">
+                        <div class="result-topline">
+                            <span class="result-indicator"></span>
+                            ANALYSIS REPORT
+                        </div>
+
+                        <div id="result" aria-live="polite">
+                            <div class="empty-result">
+                                <div class="empty-icon">✧</div>
+                                <h3>Ready to discover?</h3>
+                                <p>
+                                    Capture a waste item and select
+                                    <strong>Analyze waste</strong> to see its
+                                    identification and environmental insights here.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-footer">
+                        <span class="result-footer-icon">✦</span>
+                        <p>Understand your waste. Make informed choices.</p>
+                    </div>
+
+                </section>
+
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-section">
+            <div class="how-heading">
+                <span class="section-kicker">SIMPLE. SMART. SUSTAINABLE.</span>
+                <h2>How EcoVision AI works</h2>
+                <p>Three simple steps towards smarter waste management.</p>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <div class="step-icon">◎</div>
+                    <h3>Capture</h3>
+                    <p>Show a waste item to your camera and capture a clear image.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <div class="step-icon">✧</div>
+                    <h3>Analyze</h3>
+                    <p>Our AI examines the image to identify the waste item.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <div class="step-icon">♻</div>
+                    <h3>Learn & act</h3>
+                    <p>Discover its category, properties and responsible disposal methods.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bottom Banner -->
+        <section class="impact-banner">
+            <div>
+                <span class="impact-kicker">A BETTER TOMORROW STARTS TODAY</span>
+                <h2>Every piece of waste deserves<br>the right destination.</h2>
+                <p>Let's make responsible waste management a part of everyday life.</p>
+            </div>
+
+            <div class="impact-symbol">♻</div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <a href="/" class="brand footer-brand">
+                <span class="brand-icon">E</span>
+                <span>EcoVision<span class="brand-highlight"> AI</span></span>
+            </a>
+
+            <p>Intelligent technology for a cleaner environment.</p>
+            <span class="copyright">© 2026 EcoVision AI</span>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>
