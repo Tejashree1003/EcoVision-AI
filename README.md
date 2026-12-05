@@ -227,12 +227,6 @@ However, the application does not physically sort waste, produce biogas, measure
 - Support multiple languages.
 - Improve waste identification for different environments.
 
-## Author
-
-**Tejashree Shamkant Pawar**
-
-Student Project – EcoVision AI
-
 ## Acknowledgements
 
 - [Google AI Studio](https://aistudio.google.com/)
